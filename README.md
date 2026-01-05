@@ -1,31 +1,75 @@
-# 🐍 Control de Horas - Bootcamp Full Stack Python
+# 🐍 Control de Horas Académicas (Versión Pro)
 
 ![Python](https://img.shields.io/badge/Python-3.12+-blue.svg?style=for-the-badge&logo=python&logoColor=white)
-![Status](https://img.shields.io/badge/Status-En%20Desarrollo-green.svg?style=for-the-badge)
-![Bootcamp](https://img.shields.io/badge/Bootcamp-Full%20Stack-orange.svg?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-Modular%20POO-red.svg?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Finalizado-brightgreen.svg?style=for-the-badge)
 
 ## 📄 Descripción
-Este proyecto es un script automatizado en **Python** diseñado para llevar el control, proyección y cálculo de horas de estudio para el Bootcamp "Desarrollo de Aplicaciones Full Stack Python Trainee".
+Este proyecto calcula el progreso real de horas en el aula virtual para el Bootcamp Full Stack Python. 
 
-El script genera un archivo `.csv` detallado que permite visualizar el progreso diario, considerando feriados y pausas académicas.
+A diferencia de un script lineal básico, esta versión ha sido refactorizada utilizando **Programación Orientada a Objetos (POO)** y una **Arquitectura Modular**, separando la configuración de la lógica de negocio para simular un entorno de desarrollo profesional.
 
-## ✨ Características Principales
-* 📅 **Cálculo de fechas:** Genera un calendario desde el 30 de Octubre 2025 hasta el 27 de Febrero 2026.
-* ⏳ **Acumulación de horas:** Suma 5 horas diarias de lunes a viernes.
-* 🚫 **Gestión de excepciones:** Excluye automáticamente:
-    * Fines de semana.
-    * Feriados nacionales de Chile.
-    * Semana de receso académico (22 al 26 de Diciembre).
-* 📊 **Exportación a Excel:** Genera un archivo `control_horas_aula_definitivo.csv` formateado con punto y coma (`;`) para correcta visualización en Excel español.
-* ✅ **Validación en tiempo real:** Al ejecutarlo, indica en consola si cumples con la meta de horas acumuladas a la fecha actual.
+## 🛠️ Estructura del Proyecto
+El código se divide en tres módulos principales para facilitar el mantenimiento y la escalabilidad:
 
-## 🛠️ Tecnologías Utilizadas
-* **Python 3**
-* Librería `datetime` (Manejo de fechas y deltas).
-* Librería `csv` (Escritura y formato de archivos).
+* **`config.py`**: Contiene las constantes globales, fechas de inicio/fin y el conjunto (Set) de feriados.
+* **`clases.py`**: Contiene la clase `CalendarioAcademico`, encargada de toda la lógica de cálculo y exportación.
+* **`main.py`**: Punto de entrada del programa donde se instancia la clase y se ejecutan los procesos.
 
-## 🚀 Cómo usar este proyecto
+## ✨ Características y Mejoras
+* **POO (Encapsulamiento)**: Toda la lógica reside en una clase reutilizable.
+* **Rendimiento**: Uso de `Sets` para la búsqueda instantánea de feriados.
+* **Robustez**: Mapeo numérico de días de la semana (evita errores por idioma del sistema operativo).
+* **Escalabilidad**: Uso de `csv.DictWriter` para manejar los datos de forma estructurada.
+* **Clean Code**: Cumplimiento de estándares básicos de estilo Python.
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/Sandriiwiis/control-horas-python.git](https://github.com/Sandriiwiis/control-horas-python.git)
+## 🚀 Instalación y Uso
+
+### 1. Prerrequisitos
+Necesitas tener instalado **Python 3.10** o superior. No se requieren librerías externas.
+
+### 2. Clonar el repositorio
+Abre tu terminal y ejecuta:
+```bash
+git clone https://github.com/Sandriiwiis/control-horas-python.git
+cd control-horas-python
+```
+
+### 3. Ejecución
+Para generar el reporte, ejecuta el archivo principal:
+```bash
+python main.py
+```
+
+### 4. Resultados
+## 4. Resultados
+
+| Plataforma | Resultado Esperado | Detalles |
+| :--- | :--- | :--- |
+| **💻 Consola** | Resumen de estado | Indica si cumples la meta de horas al día de hoy. |
+| **📊 Excel** | Archivo Exportado | Genera `control_horas_modular.csv` listo para análisis. |
+
+> **💡 Tip:** El archivo está configurado con separador de **punto y coma (;)** para compatibilidad total con Excel en español.
+### 📊 Ejemplo de Salida (Consola)
+
+```text
+🚀 Iniciando sistema de control de horas...
+🔄 Procesando calendario...
+✅ Archivo exportado: control_horas_modular.csv
+
+--------------------------------------------------
+
+🗓 ESTADO AL: 05-01-2026 (Lunes)
+📊 Horas acumuladas: 200
+📝 Estado: Hoy tienes clases (+5 horas).
+
+--------------------------------------------------
+```
+---
+<div align="center">
+  
+  **Creado con ❤️ por Sandra**
+  
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/sandra-cisternas-chinga-566505119)
+  
+</div>
